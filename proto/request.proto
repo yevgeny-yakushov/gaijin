@@ -1,0 +1,21 @@
+syntax = "proto3";
+package request;
+
+enum Command {
+    GET = 0;
+    SET = 1;
+}
+
+message Request {
+    Command cmd             = 1;
+    string  key             = 2;
+    optional string value   = 3;
+}
+
+message Response {
+    string key              = 1;
+    string value            = 2;
+    uint32 reads            = 3;
+    uint64 writes           = 4;
+    optional string error   = 5;
+}
